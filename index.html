@@ -4,19 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pixel Cat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23f4f1ea'/><path fill='%23e89f5a' d='M3 3h2v2H3zm8 0h2v2h-2zM3 5h10v7H3z'/><path fill='%232b2b2b' d='M5 7h2v2H5zm4 0h2v2H9zM7 10h2v1H7z'/></svg>" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <main class="container">
-        <p id="status" class="status">Cat is idling...</p>
+        <p id="status" class="status" aria-live="polite">Cat is idling...</p>
+        <p id="hud" class="hud">Mood: 50 | Fish Caught: 0</p>
 
         <!-- Pixel art canvas -->
-         <canvas id="catCanvas" width="160" height="160"></canvas>
+         <canvas id="catCanvas" width="160" height="160" aria-label="Interactive pixel cat and toy area"></canvas>
 
          <div class="controls">
             <button id="petBtn">Pet</button>
             <button id="feedBtn">Feed Fish</button>
             <button id="meowBtn">Meow</button>
+            <button id="playBtn">Play Toy</button>
             <button id="musicBtn">Music: OFF</button>
             <button id="soundBtn">Sound: ON</button>
          </div>

@@ -39,6 +39,7 @@ body::before {
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    width: min(100% - 32px, 560px);
 }
 
 .status {
@@ -55,6 +56,8 @@ body::before {
 
 .controls {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -72,4 +75,32 @@ button {
 button:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 #3a3a3a;
+}
+
+body {
+    background: linear-gradient(to bottom, #f7efe0 0%, #f7efe0 68%, #e4d5b7 68%, #d8c49e 100%);
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='7' cy='7' r='2.5' fill='%232b2b2b'/><circle cx='12' cy='5' r='2.5' fill='%232b2b2b'/><circle cx='17' cy='7' r='2.5' fill='%232b2b2b'/><ellipse cx='12' cy='14' rx='5.5' ry='4.5' fill='%23f2a6a6' stroke='%232b2b2b' stroke-width='1.5'/></svg>") 12 12, auto;
+}
+
+button,
+#catCanvas {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='7' cy='7' r='2.5' fill='%23e89f5a'/><circle cx='12' cy='5' r='2.5' fill='%23e89f5a'/><circle cx='17' cy='7' r='2.5' fill='%23e89f5a'/><ellipse cx='12' cy='14' rx='5.5' ry='4.5' fill='%23ff8fa3' stroke='%232b2b2b' stroke-width='1.5'/></svg>") 12 12, pointer;
+}
+
+.trail-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background-color: #ff9aa2;
+    border: 1px solid #2b2b2b;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+@media (max-width: 380px) {
+    #catCanvas {
+        width: 100%;
+        height: auto;
+    }
 }

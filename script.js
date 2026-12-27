@@ -1,4 +1,4 @@
-const canvas = document.getElementById("catCanvas")
+const canvas = document.getElementById("catCanvas");
 const ctx = canvas.getContext("2d");
 const statusText = document.getElementById("status");
 const petBtn = document.getElementById("petBtn");
@@ -106,7 +106,7 @@ const catHappy = [
     "................",
 ];
 
-// REnder a single sprite frame
+// Render a single sprite frame
 function drawSprite(sprite, offsetY = 0) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -142,6 +142,9 @@ function startBlinking() {
 // Pet interaction
 function petCat() {
     isHappy = true;
+    mood += 8;
+    updateHud();
+    playPurr();
     statusText.textContent = "Purr... cat is happy!";
     playTone(520, 0.08, "triangle", 0);
     playTone(680, 0.12, "triangle", 0.08);
@@ -161,6 +164,8 @@ function petCat() {
 // Feed fish interaction
 function feedCat() {
     isHappy = true;
+    mood += 10;
+    updateHud();
     statusText.textContent = "Nom nom! Tasty fish!";
     playTone(390, 0.07, "square", 0);
     playTone(580, 0.11, "square", 0.08);
@@ -169,7 +174,7 @@ function feedCat() {
     // Draw a simple pixel fish on the bottom right
     ctx.fillStyle = COLORS.F;
     ctx.fillRect(110, 100, 30, 10);
-    ctx.fillREct(130, 90, 10, 10);
+    ctx.fillRect(130, 90, 10, 10);
     ctx.fillRect(130, 110, 10, 10);
 
     setTimeout(() => {
@@ -180,7 +185,9 @@ function feedCat() {
 }
 
 // Event listeners
-canvas.addEventListener("click", petCat);
+canvas.addEventListener("click", () => {
+    if (!toyTarget) petCat();
+});
 petBtn.addEventListener("click", petCat);
 feedBtn.addEventListener("click", feedCat);
 
@@ -218,8 +225,10 @@ function triggerMeow() {
         playTone(580, 0.1, "triangle", 0);
         playTone(460, 0.14, "triangle", 0.1);
     }
-    meowAudio.currentTime = 0;
-    meowAudio.play().catch(() => {});
+    if (soundEnabled) {
+        meowAudio.currentTime = 0;
+        meowAudio.play().catch(() => {});
+    }
     drawSprite(catHappy, -4);
     drawCuteSparkles();
     setTimeout(() => {
@@ -228,7 +237,7 @@ function triggerMeow() {
     }, 1000);
 }
 
-if(meowBtn) {
+if (meowBtn) {
     meowBtn.addEventListener("click", triggerMeow);
 }
 
@@ -248,6 +257,120 @@ if (musicBtn) {
         }
     });
 }
+
+let lastTrailTime = 0;
+
+window.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if (now - lastTrailTime < 55) return;
+    lastTrailTime = now;
+
+    const dot = document.createElement("div");
+    dot.className = "trail-dot";
+    dot.style.left = `${e.clientX - 4}px`;
+    dot.style.top = `${e.clientY - 4}px`;
+    document.body.appendChild(dot);
+
+    requestAnimationFrame(() => {
+        dot.style.transform = "translateY(-10px) scale(0.3)";
+        dot.style.opacity = "0";
+    });
+
+    setTimeout(() => {
+        dot.remove();
+    }, 360);
+});
+
+const hudText = document.getElementById("hud");
+const playBtn = document.getElementById("playBtn");
+
+// Change "assets/purr.mp3" if your file in assets uses .wav or .ogg
+const purrAudio = new Audio("assets/purr.mp3");
+
+let mood = 50;
+let fishCaught = 0;
+let toyTarget = null; // { x, y, type: "fish" | "yarn" }
+
+function updateHud() {
+    mood = Math.max(0, Math.min(100, mood));
+    if (hudText) {
+        hudText.textContent = `Mood: ${mood} | Fish Caught: ${fishCaught}`;
+    }
+}
+
+function playPurr() {
+    if (!soundEnabled) return;
+    purrAudio.currentTime = 0;
+    purrAudio.play().catch(() => {});
+}
+
+function drawToyTarget() {
+    if (!toyTarget) return;
+    if (toyTarget.type === "fish") {
+        ctx.fillStyle = COLORS.F;
+        ctx.fillRect(toyTarget.x, toyTarget.y, 20, 10);
+        ctx.fillRect(toyTarget.x + 20, toyTarget.y - 5, 10, 20);
+    } else {
+        ctx.fillStyle = "#ff758f";
+        ctx.fillRect(toyTarget.x, toyTarget.y, 20, 20);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(toyTarget.x + 5, toyTarget.y + 5, 10, 10);
+    }
+}
+
+function spawnToy() {
+    toyTarget = {
+        x: Math.floor(Math.random() * 110) + 10,
+        y: Math.floor(Math.random() * 100) + 15,
+        type: Math.random() > 0.4 ? "fish" : "yarn",
+    };
+    statusText.textContent = "Click the toy on the canvas!";
+    drawSprite(catIdle);
+    drawToyTarget();
+}
+
+canvas.addEventListener("click", (e) => {
+    if (!toyTarget) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clickX = (e.clientX - rect.left) * scaleX;
+    const clickY = (e.clientY - rect.top) * scaleY;
+
+    const hit =
+        clickX >= toyTarget.x - 6 &&
+        clickX <= toyTarget.x + 34 &&
+        clickY >= toyTarget.y - 10 &&
+        clickY <= toyTarget.y + 26;
+
+    if (hit) {
+        if (toyTarget.type === "fish") {
+            fishCaught += 1;
+            mood += 12;
+            statusText.textContent = "Caught a fish! +12 Mood";
+        } else {
+            mood += 15;
+            statusText.textContent = "Batted the yarn ball! +15 Mood";
+        }
+        toyTarget = null;
+        updateHud();
+        playPurr();
+        drawSprite(catHappy, -5);
+        setTimeout(() => {
+            drawSprite(catIdle);
+        }, 900);
+    }
+});
+
+if (playBtn) {
+    playBtn.addEventListener("click", () => {
+        mood -= 3;
+        updateHud();
+        spawnToy();
+    });
+}
+
+updateHud();
 
 // Initialize
 drawSprite(catIdle);
