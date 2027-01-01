@@ -1,27 +1,40 @@
 # Pixel Cat
 
-Pixel Cat is a cozy virtual pet game I built with plain HTML, CSS, and JavaScript. I coded each sprite by hand, without frameworks or AI-generated artwork.
+A minimal pixel-art virtual cat toy and mini-game built with plain HTML, CSS, and JavaScript.
 
-## Features
+## Preview
 
-- **Pixel art** – The cat blinks, smiles, and rests. Each frame uses a 16×16 grid that stays crisp when scaled up on the HTML canvas.
-- **Pet** – Click the cat or press **Pet** to make it hop, smile, and purr. Petting also boosts its mood.
-- **Feed Fish** – Give your cat a fish snack and hear a retro sound effect.
-- **Meow** – Make your cat meow and watch sparkles appear.
-- **Play Toy** – Click the fish or ball of yarn that appears to boost your cat’s mood. Each fish you catch adds one to your **Fish Caught** score.
-- **Sound and music** – Toggle sound effects and background music separately. The game uses the Web Audio API for retro effects and MP3 files for purring, meowing, and music.
-- **Room details** – A paw-shaped cursor leaves a trail of tiny dots against a warm, dotted background. A pixel cat appears in the browser tab.
+![Project Preview](./preview.png)
 
-## Project Structure
+## What It Is & What It Does
 
-```text
-pixel-cat/
-├── index.html      # Page layout, buttons, mood and fish counters, and favicon
-├── style.css       # Room background, paw cursor, and pixel art styling
-├── script.js       # Sprites, canvas rendering, audio, and mini-game logic
-├── README.md       # Project documentation
-└── assets/         # purr.mp3, meow.mp3, and bgm.mp3
-```
+**Pixel Cat** is a cozy browser toy featuring a hand-coded pixel-art cat that reacts to your clicks and buttons, with a room-style background, custom cursor, and a small toy-catching mini-game.
+
+- **Sprites & Blinking**: Renders pixel-grid sprites on an HTML `<canvas>` with automatic blinking and happy reactions.
+- **Pet, Feed & Meow**: Interact with the cat via buttons or canvas clicks to change its expression, display status messages, and play sounds.
+- **Play Toy Mini-Game**: Spawns fish or yarn targets on the canvas so you can catch them, raise mood, and track `Fish Caught`.
+- **Visuals & Audio**: Includes a room-style layered background, custom SVG cat-paw cursor with a pixel trail, SVG favicon, Web Audio retro tones, and optional custom files in `assets/` (such as `purr`, `meow`, and `bgm`).
+
+## How to Try It
+
+1. Open the `pixel-cat` folder in **VS Code**.
+2. Launch it locally using **Live Server** (for example on port `5501`) and open `index.html` in your browser.
+3. Click the cat or use the control buttons (`Pet`, `Feed Fish`, `Meow`, `Play Toy`, `Music`, `Sound`) to interact.
+
+## Technologies & Tools
+
+- **HTML5 & `<canvas>`**: Structures the UI and draws the pixel sprites and mini-game targets.
+- **CSS3**: Styles the room-like background, layout, buttons, and custom SVG paw cursor.
+- **JavaScript (Web Audio API)**: Handles sprite rendering, animation timers, mini-game hit detection, mouse trail dots, and sound playback.
+- **VS Code + Live Server**: Used for editing and running the project locally.
+
+## Inspiration
+
+I wanted to build a small animal project by writing the pixel sprites and interactions directly in code rather than relying on AI-generated art or heavy frameworks.
+
+## Notes & Extras
+
+Built step by step by typing the code manually, tweaking the cat's look and background, and hooking up custom audio files in `assets/` (making sure filenames and extensions match `script.js`).
 
 ## Creator
 
