@@ -17,9 +17,11 @@ A minimal pixel-art virtual cat toy and mini-game built with plain HTML, CSS, an
 
 ## How to Try It
 
-1. Open the `pixel-cat` folder in **VS Code**.
-2. Launch it locally using **Live Server** (for example on port `5501`) and open `index.html` in your browser.
-3. Click the cat or use the control buttons (`Pet`, `Feed Fish`, `Meow`, `Play Toy`, `Music`, `Sound`) to interact.
+- **Play Online**: Try the live demo directly in your browser at **[Pixel Cat Live Demo](https://felicity520666.github.io/pixel-cat/)**.
+- **Run Locally**:
+  1. Open the `pixel-cat` folder in **VS Code**.
+  2. Launch it locally using **Live Server** (for example on port `5501`) and open `index.html` in your browser.
+- **Controls**: Click the cat or use the buttons (`Pet`, `Feed Fish`, `Meow`, `Play Toy`, `Music`, `Sound`) to interact.
 
 ## Technologies & Tools
 
@@ -30,11 +32,11 @@ A minimal pixel-art virtual cat toy and mini-game built with plain HTML, CSS, an
 
 ## Inspiration
 
-I wanted to build a small animal project by writing the pixel sprites and interactions directly in code rather than relying on AI-generated art or heavy frameworks.
+I've always loved cats, and since I don't have a real cat of my own, I wanted to make a tiny pixelated virtual cat for Hack Club Tailon! The cat turned out so cute and feels like my own little digital pet.
 
 ## Notes & Extras
 
-Built step by step by typing the code manually, tweaking the cat's look and background, and hooking up custom audio files in `assets/` (making sure filenames and extensions match `script.js`).
+I had fun layering the room background, custom paw cursor, and sound effects together to make it feel cozy. If you swap in your own audio files in `assets/`, just make sure the filenames and extensions match `script.js`.
 
 ## Creator
 
