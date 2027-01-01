@@ -1,6 +1,6 @@
 # Pixel Cat
 
-A minimal pixel-art virtual cat toy and mini-game built with plain HTML, CSS, and JavaScript.
+A minimal pixel-art virtual cat toy and mini-game built with HTML, CSS, and JavaScript.
 
 ## Preview
 
@@ -8,7 +8,7 @@ A minimal pixel-art virtual cat toy and mini-game built with plain HTML, CSS, an
 
 ## What It Is & What It Does
 
-**Pixel Cat** is a cozy browser toy featuring a hand-coded pixel-art cat that reacts to your clicks and buttons, with a room-style background, custom cursor, and a small toy-catching mini-game.
+**Pixel Cat** is a cozy browser toy featuring a pixel-art cat that reacts to your clicks and buttons, with a room-style background, custom cursor, and a small toy-catching mini-game.
 
 - **Sprites & Blinking**: Renders pixel-grid sprites on an HTML `<canvas>` with automatic blinking and happy reactions.
 - **Pet, Feed & Meow**: Interact with the cat via buttons or canvas clicks to change its expression, display status messages, and play sounds.
